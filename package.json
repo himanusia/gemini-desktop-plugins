@@ -1,0 +1,17 @@
+{
+  "name": "gemini-desktop-plugins",
+  "version": "0.1.0",
+  "description": "Standalone TUI and ACP (Agent Client Protocol) plugins for gemini-desktop-ctl — use Gemini Desktop from any terminal or Orca Native Chat UI.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "gemini-desktop-ctl-tui": "./tui/bin/gemini-desktop-ctl-tui.mjs",
+    "gemini-desktop-ctl-acp": "./acp/bin/gemini-desktop-ctl-acp.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
