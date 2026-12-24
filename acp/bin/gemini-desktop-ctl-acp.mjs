@@ -154,11 +154,10 @@ export class GeminiDesktopAcpServer {
             replyText = data.reply || `(Gemini Desktop status: ${data.status || 'completed'})`;
           }
         } else {
-          if (sess.chatTitle) {
-            await this.runGdc(['switch-chat', sess.chatTitle, '--json'], 30000);
-          }
-          const raw = await this.runGdc(['send', '--wait', '--timeout', '180000', '--json', text], 200000);
+          const to = sess.chatTitle ? ['--to', sess.chatTitle] : [];
+          const raw = await this.runGdc(['send', ...to, '--wait', '--timeout', '180000', '--json', text], 270000);
           const data = JSON.parse(raw);
+          if (data.chatTitle) sess.chatTitle = data.chatTitle; // Gemini may have renamed it
           if (data.status === 'awaiting_approval') {
             const labels = (data.approval?.buttons || []).map((b) => b.label).join(', ');
             replyText = `[Gemini Desktop awaiting approval: ${labels || 'Allow'}]`;
